@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    name: Compile Solidity Contracts
+    name: Compile and Test Solidity
     runs-on: ubuntu-latest
 
     steps:
@@ -26,3 +26,6 @@ jobs:
 
       - name: Build contracts
         run: forge build
+
+      - name: Run tests
+        run: forge test -vv
