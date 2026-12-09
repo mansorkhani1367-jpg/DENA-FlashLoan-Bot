@@ -5,8 +5,8 @@ import "forge-std/Test.sol";
 import "../contracts/FlashLoanReceiver.sol";
 
 contract FlashLoanReceiverTest is Test {
-
-    function testContractDeployment() public {
-        assertTrue(true);
+    function testZeroProviderReverts() public {
+        vm.expectRevert("Invalid provider");
+        new FlashLoanReceiver(address(0));
     }
 }
